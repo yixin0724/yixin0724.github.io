@@ -3,25 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A closer look at workflowsim-research: scientific workflow simulation, explicit experiment configuration, and inspectable, replayable results.">
+  <meta name="description" content="A closer look at WfLedger: scientific workflow simulation, explicit experiment configuration, and inspectable, replayable results.">
   <meta name="theme-color" content="#18304a">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Jayce">
-  <meta property="og:title" content="WorkflowSim Research — Jayce">
+  <meta property="og:site_name" content="Yixin He">
+  <meta property="og:title" content="WfLedger — Yixin He">
   <meta property="og:description" content="Scientific workflow scheduling experiments, from declared assumptions to inspectable results.">
-  <meta property="og:url" content="https://yixin0724.github.io/workflowsim-research.html">
-  <link rel="canonical" href="https://yixin0724.github.io/workflowsim-research.html">
+  <meta property="og:url" content="https://yixin0724.github.io/wfledger.html">
+  <meta property="og:image" content="https://yixin0724.github.io/assets/avatar.png">
+  <link rel="canonical" href="https://yixin0724.github.io/wfledger.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
-  <title>WorkflowSim Research — Jayce</title>
+  <title>WfLedger — Yixin He</title>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="site-header">
-      <a class="brand" href="./" aria-label="Jayce, home">Jayce<span class="brand-dot" aria-hidden="true">.</span></a>
+      <a class="brand" href="./" aria-label="Yixin He, home">Yixin He<span class="brand-dot" aria-hidden="true">.</span></a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="index.html#research">Research</a>
+        <a href="index.html#exploring">Exploring</a>
         <a href="index.html#projects">Projects</a>
         <a href="index.html#about">About</a>
         <a href="https://github.com/yixin0724">GitHub <span aria-hidden="true">↗</span></a>
@@ -31,12 +32,12 @@
     <main id="main">
       <header class="project-hero">
         <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
-        <p class="eyebrow">workflowsim-research · Research software · Java</p>
+        <p class="eyebrow">WfLedger · Workflow simulation · Java</p>
         <h1>Scientific workflow<br>simulation.</h1>
         <p class="project-lead">From declared assumptions to inspectable results.</p>
         <p class="project-intro">A discrete-event simulation environment for studying how scientific workflows are scheduled. Built on the WorkflowSim and CloudSim codebase, the project connects workflow inputs, resource models, scheduling decisions, and experiment evidence.</p>
         <div class="hero-actions">
-          <a class="button" href="https://github.com/yixin0724/workflowsim-research">View the repository <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/yixin0724/wfledger">View the repository <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="#experiment-flow">Follow an experiment <span aria-hidden="true">↓</span></a>
         </div>
       </header>
@@ -104,7 +105,7 @@
               </li>
             </ol>
             <p>The offline report includes scheme comparisons, task timelines, waiting time, and resource utilization. The repository’s online scheduling example is one starting point for exploring this process.</p>
-            <a class="text-link" href="https://github.com/yixin0724/workflowsim-research/blob/main/experiments/configs/online-comparison.json">View the example configuration <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/yixin0724/wfledger/blob/main/experiments/configs/online-comparison.json">View the example configuration <span aria-hidden="true">↗</span></a>
           </section>
 
           <section class="article-section" id="scope" aria-labelledby="scope-title">
@@ -112,22 +113,22 @@
             <p>Results describe the declared simulation model and support controlled comparisons under those assumptions. Real infrastructure measurements require their own validation.</p>
             <p>The repository provides the simulation environment and policy interfaces, including state, action, and reward contracts. Deep-learning trainers remain external to this project.</p>
             <p>Supported combinations and evidence guarantees are documented in the repository. Those contracts provide the context for interpreting a result.</p>
-            <a class="text-link" href="https://github.com/yixin0724/workflowsim-research/blob/main/docs/experiments/REPRODUCIBILITY.md">Read the reproducibility contract <span class="link-note">(Chinese)</span> <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/yixin0724/wfledger#reproducibility">Read about reproducibility <span aria-hidden="true">↗</span></a>
           </section>
 
           <section class="article-section" id="resources" aria-labelledby="resources-title">
             <h2 id="resources-title">Explore the project</h2>
             <div class="resource-list">
-              <a href="https://github.com/yixin0724/workflowsim-research">
+              <a href="https://github.com/yixin0724/wfledger">
                 <span><strong>Source &amp; overview</strong><small>The current code, capabilities, and project documentation.</small></span>
                 <span aria-hidden="true">↗</span>
               </a>
-              <a href="https://github.com/yixin0724/workflowsim-research/blob/main/docs/getting-started/WORKBENCH.md">
+              <a href="https://github.com/yixin0724/wfledger/blob/main/docs/getting-started/WORKBENCH.md">
                 <span><strong>Workbench guide <span class="link-note">(Chinese)</span></strong><small>Run an experiment from configuration and read its report.</small></span>
                 <span aria-hidden="true">↗</span>
               </a>
-              <a href="https://github.com/yixin0724/workflowsim-research/blob/main/docs/advanced/DATAFLOW_CAPABILITY_MATRIX.md">
-                <span><strong>Model capability matrix <span class="link-note">(Chinese)</span></strong><small>Check which dataflow and scheduling combinations are supported.</small></span>
+              <a href="https://github.com/yixin0724/wfledger/blob/main/docs/algorithms/CATALOG.md">
+                <span><strong>Algorithm catalog</strong><small>Check the available algorithms and their supported combinations.</small></span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -137,7 +138,7 @@
     </main>
 
     <footer class="site-footer">
-      <p><a href="./">Jayce</a> <span aria-hidden="true">·</span> Research, tools, and ideas.</p>
+      <p><a href="./">Yixin He</a> <span aria-hidden="true">·</span> Projects, learning, and life.</p>
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
   </div>
