@@ -285,7 +285,9 @@ strong { font-weight: 600; }
   grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr);
   align-items: center;
   gap: clamp(55px, 9vw, 120px);
-  padding: 88px 0 92px;
+  min-height: calc(100vh - 98px);
+  min-height: calc(100svh - 98px);
+  padding: 64px 0 72px;
 }
 .space-hero h1 {
   max-width: 680px;
@@ -301,7 +303,7 @@ strong { font-weight: 600; }
 .identity-card { position: relative; padding: 0 0 27px; border-bottom: 1px solid var(--line); }
 .portrait {
   display: block;
-  width: min(220px, 75%);
+  width: min(260px, 82%);
   height: auto;
   aspect-ratio: 1 / 1;
   margin: 0 auto;
@@ -547,6 +549,11 @@ strong { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button { transition: none; }
+}
+
+@media (min-width: 621px) and (max-height: 760px) {
+  .space-hero { min-height: auto; padding: 48px 0 54px; }
+  .portrait { width: min(230px, 82%); }
 }
 
 @media (pointer: coarse) {
