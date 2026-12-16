@@ -317,7 +317,8 @@ strong { font-weight: 600; }
 .identity-name { font-family: var(--display-font); font-size: 30px; line-height: 1.25; }
 .identity-role { color: var(--muted); font-size: 11px; margin-top: 4px; }
 .status-dot { display: inline-block; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.identity-note { margin: 24px 0 0; color: var(--muted); font-family: var(--display-font); font-size: 16px; font-style: italic; line-height: 1.6; }
+.identity-note { margin: 24px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.identity-note-en { margin-top: 9px; font-family: var(--display-font); font-size: 12px; font-style: italic; line-height: 1.6; }
 .heading-en { display: inline-block; margin-left: 12px; color: var(--muted); font-family: var(--body-font); font-size: 11px; font-weight: 400; letter-spacing: .025em; }
 .work-list { border-top: 1px solid var(--line); }
 .work-item { display: grid; grid-template-columns: 40px minmax(0, 1fr) 190px; gap: 26px; padding: 32px 0 34px; }
@@ -493,7 +494,8 @@ strong { font-weight: 600; }
   .portrait { grid-row: span 2; width: 104px; height: 104px; margin: 0; border-width: 3px; }
   .identity-caption { padding: 7px 0 0; }
   .identity-name { font-size: 27px; }
-  .identity-note { margin-top: 0; font-size: 14px; }
+  .identity-note { margin-top: 0; font-size: 12px; }
+  .identity-note-en { margin-top: 5px; font-size: 10px; }
   .heading-en { display: block; margin: 3px 0 0; }
   .work-item { padding: 27px 0; }
   .work-copy h3 { font-size: 25px; }
