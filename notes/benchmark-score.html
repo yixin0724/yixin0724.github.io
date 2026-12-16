@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jayce 的 Benchmark 学习笔记：一个分数能支持什么结论，又该如何设计任务、评价和比较。">
+  <meta name="theme-color" content="#f3f2ee"><meta property="og:type" content="article"><meta property="og:site_name" content="Jayce"><meta property="og:title" content="当 Benchmark 给出一个分数，我们到底知道了什么？ — Jayce"><meta property="og:image" content="https://yixin0724.github.io/assets/avatar.png"><meta property="og:url" content="https://yixin0724.github.io/notes/benchmark-score.html">
+  <link rel="canonical" href="https://yixin0724.github.io/notes/benchmark-score.html"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="stylesheet" href="../styles.css"><title>当 Benchmark 给出一个分数，我们到底知道了什么？ — Jayce</title>
+</head>
+<body id="top"><a class="skip-link" href="#main">跳至正文</a><div class="site-shell">
+  <header class="site-header"><a class="brand" href="../" aria-label="Jayce 首页">Jayce<span class="brand-dot" aria-hidden="true">.</span></a><nav class="main-nav" aria-label="主导航"><a href="../index.html#work">构建</a><a href="../notes.html" aria-current="page">笔记</a><a href="../collection.html">游戏与音乐</a><a href="../now.html">此刻</a><a href="../index.html#about">关于</a></nav></header>
+  <main id="main"><article class="article"><header class="article-header"><a class="back-link" href="../notes.html"><span aria-hidden="true">←</span> 所有笔记</a><p class="eyebrow">Field notes · AI evaluation</p><h1>当 Benchmark 给出一个分数，<br>我们到底知道了什么？</h1><p class="article-deck">分数是观察的结果，不是能力的直接证明。先把想支持的结论写清楚，再决定怎样评测。</p><p class="article-meta">Jayce · 2026.12.16 · 约 9 分钟</p></header>
+    <div class="article-content">
+      <p class="article-lead">一个 Agent 在某套 Benchmark 上得到 80 分，我会先追问的不是“它厉不厉害”，而是：谁要根据这个分数做什么决定？它完成的是哪些工作？什么结果被算作了成功？</p>
+      <p>最近整理 Benchmark 的设计与验证方法，我逐渐形成一条主线：<strong>先写清分数能支持什么结论，再问什么样的结果会让自己改变判断。</strong>这也是我目前学习 Agent 评测时最重要的起点。</p>
+      <h2>01 · 能力不是分数，是对表现的解释</h2>
+      <p>“能独立做研究”“会协作”“能解决复杂问题”，都是解释。Benchmark 能直接观察到的，只是系统在给定任务、工具、预算和评价规则下交出的成果。</p>
+      <p>如果任务已把完整裁决表交给 Agent，即使它全部答对，也可能只证明了按表执行，而没有证明能独立审查。此时不该继续增加评分项，而应改变任务，或者收窄结论。</p>
+      <p>一个有用的问题是：能否找到两份都完成了计算、却会让使用者采取不同行动的成果？差异往往来自某个更早的判断——怎样理解时间证据、识别重复对象、选择比较方法。这个判断，才可能是任务真正应该考察的东西。</p>
+      <h2>02 · 先定义成果，再选择评分方式</h2>
+      <p>评价设计不是题目写完后的附属工作。题面允许哪些合理方法，决定了评价应该接受哪些答案；如果 verifier 只会接受一种表达或路线，它可能把合理成果误判为失败。</p>
+      <p>我现在更倾向于从三类对照检查评价：</p>
+      <ul><li><strong>应收：</strong>满足核心目标、但方法或表达不同的合理成果，是否真的被接受？</li><li><strong>应拒：</strong>文件齐全、数字自洽，却犯了关键科学或工程错误的成果，是否仍能通过？</li><li><strong>空操作：</strong>不完成核心工作、只补齐格式或调用接口，能不能得到分数？</li></ul>
+      <p>程序化核验很方便，但“能自动评分”不等于“有独立评价依据”。模型裁判也不能仅凭多数投票就代替来源与事实。数字自洽、流程跑通和真正做对了，是三件不同的事。</p>
+      <h2>03 · 题集的平均数，可能藏住真实差异</h2>
+      <p>假设来源甲有四道题，来源乙只有一道。系统 X 在甲全部成功、乙失败；系统 Y 在甲只成功一道、乙成功。按题等权，X 是 80%，Y 是 40%；按来源等权，X 是 50%，Y 是 62.5%。</p>
+      <p>两种计算都没有错，但它们回答的是不同问题。如果甲的四题只是同一材料的变体，把它们当成四份独立证据，会放大某一种工作的权重。重复运行可以说明稳定性，却不会自动增加任务覆盖广度。</p>
+      <p>因此，题集设计要记录来源依赖、共享材料与派生关系。主比较、诊断题、开发样本和独立保留样本，也应在看成绩前分开。否则，很容易把调题时见过的证据误当成泛化能力。</p>
+      <h2>04 · 不只报告名次，还要报告失效条件</h2>
+      <p>一次评测至少应保留系统与任务版本、工具、提示、记忆、预算和实际运行条件。超时、未提交、基础设施故障不能不加区分地从分母中删除，否则失败较多的一方可能反而显得更好。</p>
+      <p>同样需要警惕“其余都没问题”的叙述：如果 20 份成果只有 12 份能被可靠判定，其中 3 份出现关键错误，就应该报告覆盖 12/20、可判错误 3/12，并解释剩余 8 份去了哪里，而不是说其余 17 份都做对了。</p>
+      <p>如果所有系统都是零分，先检查任务是否可解、交接是否有效、评价是否误拒；如果都接近满分，则检查捷径、泄漏与饱和。排名只有在这些替代解释被检查后，才有一点意义。</p>
+      <h2>05 · 这与 Harness 有什么关系？</h2>
+      <p>我目前把 Harness 理解为<strong>模型外部的运行与协作脚手架</strong>：它组织上下文、工具、执行循环、状态、权限、评价与失败恢复，让模型能够在任务中持续行动。它不等于一段提示词，也不等于 Agent 的全部。</p>
+      <p>大模型要发挥更强的实际能力，通常需要合适的 Harness。但比较两个系统时，不能只把差异归因于模型：工具是否可用、上下文怎样组织、预算是否相同，都可能改变结果。比较基础模型时要尽量固定这些条件；比较完整系统时，则应保留各自配置，同时报告资源与边界。</p>
+      <p>未来模型是否会吸收 Harness 中越来越多的能力，我现在没有确定答案。也许部分规划、工具使用与协作策略会进入模型本身；但可验证的环境、独立评价、权限边界和失败证据，仍有理由留在系统层。这是目前的理解，不是预测结论。</p>
+      <h2>留给下一篇的问题</h2>
+      <p>我最想继续弄清楚的是：<strong>多 Agent 到底怎样协作，才是一种值得采用的范式？</strong></p>
+      <p>不能仅凭“多个角色参与”就断言系统更强。需要与单个 Agent 在相同任务与资源约束下比较，区分收益来自分工本身，还是来自更多调用、更长上下文或更好的工具。下一次，我希望从一个可检验的小任务开始，而不是先寻找一套通用架构。</p>
+      <aside class="article-note"><p class="eyebrow">Notes &amp; references</p><p>本文整理自我的 Benchmark 设计与实证验证笔记，并结合当前对 Agent systems 的理解。方法讨论面向评价设计，不代表已经得到某个系统的实测结论。进一步阅读：<a href="https://arxiv.org/abs/2411.00640">Miller, Adding Error Bars to Evals</a>；<a href="https://arxiv.org/abs/2404.07972">SWE-bench</a>；<a href="https://arxiv.org/abs/2310.06770">MLE-bench</a>。</p></aside>
+    </div>
+  </article></main>
+  <footer class="site-footer"><p><a href="../">Jayce</a> <span aria-hidden="true">·</span> Build, learn, and feel.</p><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></footer>
+</div></body></html>

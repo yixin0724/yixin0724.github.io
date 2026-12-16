@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从 WorkflowSim 到 WfLedger：Jayce 主导改造工作流调度仿真平台的起因、难点与方法。">
+  <meta name="theme-color" content="#f3f2ee"><meta property="og:type" content="article"><meta property="og:site_name" content="Jayce"><meta property="og:title" content="从 WorkflowSim 到 WfLedger — Jayce"><meta property="og:image" content="https://yixin0724.github.io/assets/avatar.png"><meta property="og:url" content="https://yixin0724.github.io/notes/wfledger-story.html">
+  <link rel="canonical" href="https://yixin0724.github.io/notes/wfledger-story.html"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="stylesheet" href="../styles.css"><title>从 WorkflowSim 到 WfLedger — Jayce</title>
+</head>
+<body id="top"><a class="skip-link" href="#main">跳至正文</a><div class="site-shell">
+  <header class="site-header"><a class="brand" href="../" aria-label="Jayce 首页">Jayce<span class="brand-dot" aria-hidden="true">.</span></a><nav class="main-nav" aria-label="主导航"><a href="../index.html#work">构建</a><a href="../notes.html" aria-current="page">笔记</a><a href="../collection.html">游戏与音乐</a><a href="../now.html">此刻</a><a href="../index.html#about">关于</a></nav></header>
+  <main id="main"><article class="article"><header class="article-header"><a class="back-link" href="../notes.html"><span aria-hidden="true">←</span> 所有笔记</a><p class="eyebrow">Project story · Workflow scheduling</p><h1>从 WorkflowSim 到 WfLedger：<br>我想让实验结果经得起追问</h1><p class="article-deck">不是给旧项目换一套外观，而是重新回答：当一个调度算法跑出数字时，我凭什么相信它？</p><p class="article-meta">Jayce · 2026.12.16 · 约 8 分钟</p></header>
+    <div class="article-content">
+      <p class="article-lead">在国防科技大学联合培养期间，我的课题与工作流调度有关。研究需要仿真环境，但当时真正能直接使用的平台并不多。WorkflowSim 的问题模型很契合，却已经太老了。于是，我决定以它为基础，做一次不止于修补的改造。</p>
+      <p>WfLedger 由我主导设计和实现。它保留了 WorkflowSim / CloudSim 3 的事件内核与问题背景，但算法语义、数据移动模型、实验配置与证据体系都在不断重建。项目名称里的 Ledger，代表我越来越在意的一件事：<strong>结果不只是一张报表，也应该是一笔可以核对的账。</strong></p>
+      <h2>01 · 旧内核里的全局状态</h2>
+      <p>CloudSim 3 的不少状态存放在可变的静态变量中。一次模拟能跑完，不代表下一次就在相同条件下开始：前一次留下的参数、随机数状态或副本目录，可能悄悄进入下一次实验。</p>
+      <p>我没有把问题归结为“多调用几次 reset”。WfLedger 用 <code>SimulationSession</code> 划出每次运行的边界：打开时安装配置与随机种子，结束后清理自己拥有的内核和全局状态，同一 JVM 中不允许多个会话并发。随机数也不再随处创建，而是通过 <code>SimulationRandom</code> 按组件名称派生独立、可重建的流。</p>
+      <p>这件事不显眼，却是实验可复现的前提。否则，结果差异可能只来自运行顺序，而不是算法。</p>
+      <h2>02 · “实现了某算法”不等于语义一致</h2>
+      <p>工作流调度算法不是脱离环境也能直接比较的分数。规划阶段的静态 Task → VM 映射、运行时就绪 Job 的调度、数据准备与 VM 的绑定，属于不同决策层。共享存储、文件副本、网络竞争和输出写回，也会改变同一个算法的实际结果。</p>
+      <p>因此，平台必须拒绝悄悄切换语义：不支持的组合明确失败，跨层的算法不直接混在同一个比较池里，物理模型与指标约定写入配置和文档。算法测试的期望值也不能简单复制当前实现的输出，否则只是在证明“代码仍像昨天的代码”。项目采用来自原始论文的手工推导、明确契约与守恒不变量作为校验依据，并记录适配边界。</p>
+      <p>这里的难点并不是再添加一个算法名称，而是确保名字背后的行为，能够被解释和检查。</p>
+      <h2>03 · 让结果带着证据一起交付</h2>
+      <p>一个 makespan 数字本身回答不了太多问题：使用了哪份输入？参数是什么？随机种子是什么？数据怎样移动？代码处于哪个版本？</p>
+      <p>WfLedger 把配置、输入身份、代码版本、指标和事件记录组织为实验证据。它支持重新运行并比较核心结果，也有独立的 Python 检查器复核部分指标与事件关系。对于运行环境、路径和时间戳等允许变化的内容，证据比较才有明确的豁免；语义字段不会为了方便而被忽略。</p>
+      <p>我也逐渐学会给结论划边界：这些结果说明算法<strong>在已声明的仿真模型下</strong>的表现，不等于已校准真实集群，更不能自动证明某个算法普遍优于其他算法。</p>
+      <h2>现在，我对这个项目的理解</h2>
+      <p>WfLedger 起初是课题需要的一件工具，后来变成一个持续的工程练习：如何把含混的行为变成契约，把难以察觉的错误变成可以检验的问题，把一个数字变成可以追查的证据。</p>
+      <p>它仍在发展。接下来，我希望在这个更可靠的基础上继续研究深度学习相关的工作流调度算法。工具不能替代研究问题，但至少能让每一次比较都更值得信任。</p>
+      <aside class="article-note"><p class="eyebrow">Source &amp; scope</p><p>本文依据项目的当前源码、算法与实验契约文档整理。具体实现能力与支持范围以仓库文档为准，文中不将内部仿真有效性等同于真实基础设施验证。</p><a class="text-link" href="https://github.com/yixin0724/wfledger">查看 WfLedger 源码 <span aria-hidden="true">↗</span></a></aside>
+    </div>
+  </article></main>
+  <footer class="site-footer"><p><a href="../">Jayce</a> <span aria-hidden="true">·</span> Build, learn, and feel.</p><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></footer>
+</div></body></html>
