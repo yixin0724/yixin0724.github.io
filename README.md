@@ -19,7 +19,8 @@ Open `http://127.0.0.1:8000/`.
 ## Structure
 
 ```text
-index.html                 Homepage and 404 page
+index.html                 Homepage
+404.html                   Not-found page for GitHub Pages
 assets/
   css/                     Shared styles
   images/                  Portraits and other images
@@ -32,6 +33,8 @@ now/                       Current focus and learning
 ```
 
 Each content page lives in its own directory with an `index.html`, producing clean URLs such as `/notes/benchmark-score/` and `/projects/wfledger/`.
+
+The remaining `<slug>.html` files are lightweight redirects for old addresses. Edit content in the directory-level `index.html` files, not in these redirects.
 
 ## Adding a note
 
