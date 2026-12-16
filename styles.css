@@ -299,7 +299,18 @@ strong { font-weight: 600; }
 .space-hero .hero-secondary { max-width: 540px; margin-top: 13px; }
 .space-hero .hero-actions { margin-top: 32px; }
 .identity-card { position: relative; padding: 0 0 27px; border-bottom: 1px solid var(--line); }
-.portrait { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: saturate(.8); }
+.portrait {
+  display: block;
+  width: min(220px, 75%);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border: 5px solid var(--surface);
+  border-radius: 50%;
+  object-fit: cover;
+  filter: saturate(.8);
+  box-shadow: 0 0 0 1px var(--line);
+}
 .identity-caption { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 19px 0 0; }
 .identity-name { font-family: var(--display-font); font-size: 30px; line-height: 1.25; }
 .identity-role { color: var(--muted); font-size: 11px; margin-top: 4px; }
@@ -477,7 +488,7 @@ strong { font-weight: 600; }
   .space-hero h1 { margin: 17px 0 23px; font-size: 36px; letter-spacing: -.07em; }
   .space-hero .hero-lead { font-size: 17px; }
   .identity-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 21px; padding-bottom: 23px; }
-  .portrait { grid-row: span 2; width: 104px; height: 104px; border-radius: 50%; }
+  .portrait { grid-row: span 2; width: 104px; height: 104px; margin: 0; border-width: 3px; }
   .identity-caption { padding: 7px 0 0; }
   .identity-name { font-size: 27px; }
   .identity-note { margin-top: 0; font-size: 14px; }
