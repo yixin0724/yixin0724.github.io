@@ -421,6 +421,30 @@ strong { font-weight: 600; }
 .article-note { margin-top: 44px; padding: 25px 28px; border-left: 2px solid var(--accent); background: var(--soft-accent); }
 .article-note p:not(.eyebrow) { color: var(--muted); font-size: 12px; }
 .article-note .text-link { display: inline-block; margin-top: 15px; }
+.words-hero { max-width: 850px; }
+.words-intro { max-width: 650px; margin-top: 15px; color: var(--muted); font-size: 12px; }
+.words-section { padding: 37px 0 43px; border-top: 1px solid var(--line); }
+.quote-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 45px 48px; }
+.quote-card { display: flex; flex-direction: column; padding-top: 17px; border-top: 1px solid var(--line); }
+.quote-topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.quote-language { color: var(--muted); font-family: var(--mono-font); font-size: 10px; }
+.quote-card blockquote { margin: 0; }
+.quote-card blockquote p { font-family: var(--display-font); font-size: 25px; font-weight: 400; line-height: 1.65; letter-spacing: -.015em; }
+.quote-card .quote-translation { margin-top: 17px; color: var(--muted); font-size: 13px; }
+.quote-source { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; margin-top: 24px; padding-top: 19px; border-top: 1px solid var(--line); }
+.quote-source p { color: var(--muted); font-size: 11px; line-height: 1.8; }
+.quote-source strong { color: var(--ink); font-size: 12px; font-weight: 500; }
+.quote-source cite { font-style: normal; }
+.quote-source > a { flex: 0 0 auto; font-size: 11px; }
+.quote-context { margin-top: 19px; color: var(--muted); font-size: 12px; line-height: 1.9; }
+.words-footnote { padding: 0 0 40px; border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted); font-family: var(--display-font); font-size: 14px; font-style: italic; }
+.featured-quote { position: relative; display: block; padding: 13px 0 0 66px; color: var(--ink); text-decoration: none; }
+.featured-quote:hover blockquote { color: var(--accent); }
+.quote-mark { position: absolute; top: 0; left: 0; color: var(--line); font-family: var(--display-font); font-size: 90px; line-height: 1; }
+.featured-quote blockquote { margin: 0; transition: color .18s ease; }
+.featured-quote blockquote p { font-family: var(--display-font); font-size: clamp(23px, 3.3vw, 35px); line-height: 1.65; }
+.featured-quote .quote-translation { margin-top: 17px; color: var(--muted); font-size: 13px; }
+.featured-quote footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 24px; color: var(--muted); font-size: 11px; }
 
 @media (max-width: 850px) {
   .site-shell { padding: 0 30px; }
@@ -526,6 +550,12 @@ strong { font-weight: 600; }
   .article-content > p, .article-content > ul { font-size: 14px; }
   .article-content h2 { margin-top: 37px; font-size: 21px; }
   .article-note { padding: 21px; }
+  .quote-list { grid-template-columns: minmax(0, 1fr); gap: 37px; }
+  .quote-card blockquote p { font-size: 24px; }
+  .featured-quote { padding-left: 39px; }
+  .quote-mark { font-size: 67px; }
+  .featured-quote footer { align-items: flex-start; flex-direction: column; }
+  .featured-quote .entry-link { padding-top: 0; }
 }
 
 @media (prefers-color-scheme: dark) {
