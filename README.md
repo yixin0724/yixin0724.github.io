@@ -32,9 +32,7 @@ words/                     Bilingual quote collection
 now/                       Current focus and learning
 ```
 
-Each content page lives in its own directory with an `index.html`, producing clean URLs such as `/notes/benchmark-score/` and `/projects/wfledger/`.
-
-The remaining `<slug>.html` files are lightweight redirects for old addresses. Edit content in the directory-level `index.html` files, not in these redirects.
+Each content page lives in its own directory with an `index.html`, producing clean URLs such as `/notes/benchmark-score/` and `/projects/wfledger/`. Keep only these canonical pages; do not add duplicate `<slug>.html` files or legacy redirects unless there is a demonstrated compatibility need.
 
 ## Adding a note
 
