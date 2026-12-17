@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jayce 对批判性思维的理解：从导师的提醒与工作流调度实验出发，检查证据、替代解释与结论边界，不急于接受，也不急于反对。">
+  <meta name="theme-color" content="#f3f2ee"><meta property="og:type" content="article"><meta property="og:site_name" content="Jayce"><meta property="og:title" content="不急着接受，也不急于反对 — Jayce"><meta property="og:image" content="https://yixin0724.github.io/assets/images/avatar.png"><meta property="og:url" content="https://yixin0724.github.io/notes/critical-thinking/">
+  <link rel="canonical" href="https://yixin0724.github.io/notes/critical-thinking/"><link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg"><link rel="stylesheet" href="../../assets/css/styles.css"><title>不急着接受，也不急于反对 — Jayce</title>
+</head>
+<body id="top"><a class="skip-link" href="#main">跳至正文</a><div class="site-shell">
+  <header class="site-header"><a class="brand" href="../../" aria-label="Jayce 首页">Jayce<span class="brand-dot" aria-hidden="true">.</span></a><nav class="main-nav" aria-label="主导航"><a href="../../#work">构建</a><a href="../" aria-current="page">笔记</a><a href="../../collection/">游戏与音乐</a><a href="../../now/">此刻</a><a href="../../#about">关于</a></nav></header>
+  <main id="main"><article class="article"><header class="article-header"><a class="back-link" href="../"><span aria-hidden="true">←</span> 所有笔记</a><p class="eyebrow">Thinking notes · Critical thinking</p><h1>不急着接受，<br>也不急于反对。</h1><p class="article-deck">导师常说的“带着批判性思维看事情”，对我而言，不是多提出几个反对意见，而是弄清一个判断凭什么成立，又该相信多少。</p><p class="article-meta">Jayce · 2026.12.17 · 约 8 分钟</p></header>
+    <div class="article-content">
+      <p class="article-lead">导师经常提醒我，要带着批判性思维去看事情。起初，我很容易把这句话理解成“多问几个为什么”“不要轻易相信”。但真正读论文、做实验之后，我逐渐发现，困难不在于表达怀疑，而在于知道：<strong>该检查哪里，查到什么地步，以及最后应该怎样判断。</strong></p>
+      <p>只是反驳一个结论，并不自动比接受它更理性。没有依据的怀疑，和没有依据的相信，都可能让人停在原地。批判性思维更像是一段认真形成判断的过程：先看清证据，再决定接受、保留意见，还是继续验证。</p>
+      <h2>01 · “算法 A 更好”，到底是一个多大的结论？</h2>
+      <p>假设一组工作流调度实验中，算法 A 的平均 makespan 比算法 B 低 8%。我可以复述这个数字，却还不能直接复述“所以 A 更好”。前者是观察，后者是解释，中间还有一段需要检查的路。</p>
+      <p>这里的“更好”可能只指完成时间，不一定包括资源成本、稳定性或调度开销；平均值还可能掩盖某些工作流上的明显退步。实验中的任务结构、数据移动、资源容量和随机因素，也会影响两个算法实际面对的困难。</p>
+      <p>因此，我更愿意先把结论收窄为：<strong>在这组输入、这套仿真模型与这项指标下，A 的观测结果优于 B。</strong>这不是文字上的保守，而是让结论的大小与证据相匹配。</p>
+      <h2>02 · 不只问证据是什么，也问它怎样支持结论</h2>
+      <p>一张表、一个引用或一次成功运行，都可以是证据，却不会自动完成论证。比较调度算法时，我会追问：两者是否面对相同的任务、资源与评价口径？差异是否可能来自实现、输入或运行条件，而不是算法策略？</p>
+      <p>我也要允许替代解释存在。A 的 makespan 更短，可能是因为它确实做出了更好的调度决策，也可能是因为两个实现对数据移动的建模不同，或者 B 的适配改变了原本的算法语义。把“唯一合理的解释”当作起点，就容易把实验变成对既有想法的确认。</p>
+      <p>这并不要求我怀疑每一个细节。更有效的做法，是找出<strong>最可能改变结论的环节</strong>，优先检查它。如果无论结果怎样都不会改变自己的看法，那么这次检查多半只是形式。</p>
+      <h2>03 · 最容易漏掉的，是对自己的宽容</h2>
+      <p>面对陌生观点，我可能认真核查；面对自己花了很多时间实现的算法，却容易只寻找支持它的结果。选择更有利的指标、解释掉失败样本、把异常归结为环境问题，都是人很自然的倾向。</p>
+      <p>所以，批判性思维不应只是审视他人的工具，也应约束自己。预先写下评价口径、保留不符合预期的结果、让代码版本和配置可以追查，比事后提醒自己“保持客观”更可靠。<strong>与其寄望于没有偏向，不如让偏向更难悄悄改变结论。</strong></p>
+      <p>这也适用于权威。导师或论文作者的判断值得认真对待，因为背后可能有我不具备的知识与经验；但认真理解其理由，不等于跳过理由本身。追问依据不是不尊重，真正理解一个问题，本来就需要知道它为何如此。</p>
+      <h2>04 · 通用的问题，不能替代领域知识</h2>
+      <p>“证据可靠吗”“有没有替代解释”，是可以跨领域使用的问题。但判断一份证据是否足够、哪种解释更合理，离不开具体知识。</p>
+      <p>不了解工作流中的依赖关系与数据移动，就很难判断两个调度结果是否来自同一问题模型；不了解 Benchmark 的任务设计和评分方式，也难以解释一个分数究竟说明了什么。批判性思维不是一套脱离内容的技巧，它需要在真实对象上反复练习。</p>
+      <p>在学习 Agent 时，我同样要警惕形式的完整代替证据的可靠。一份有引用的研究报告，引用未必支持相应结论；多个 Agent 得出相同答案，也可能只是共享了同一个错误来源。多一个看似独立的视角，不一定就多一份独立证据。</p>
+      <h2>05 · 最后不是反对或接受，而是决定怎样行动</h2>
+      <p>批判性思维不要求我每次都改变观点，也不要求永远等待更多证据。有些决定可以暂时接受一个结论，同时保留它的边界；有些决定值得补做实验；还有些情况下，最合理的选择就是承认目前无法判断。</p>
+      <p>它和第一性原理在这里有交集，也有不同的侧重。上一篇关心的是：<strong>一个方案建立在什么前提上，能否从可靠事实重新构建？</strong>这一篇更关心：<strong>一个判断凭什么值得接受，它的证据能支持多大的信任？</strong>前者帮助我重新设计，后者帮助我校准相信与行动。</p>
+      <p>现在再想起导师的提醒，我会给自己留下四个问题：<strong>结论究竟是什么？依据怎样支持它？什么替代解释或反例会改变我的判断？在现有证据下，我该怎么行动？</strong></p>
+      <p>批判性思维最终不是让人显得更难被说服，而是让每一次相信、怀疑和改变，都有可以说清楚的理由。</p>
+      <aside class="article-note"><p class="eyebrow">Notes &amp; references</p><p>本文从导师的提醒与工作流调度研究中的问题意识出发，是对批判性思维的当前理解，不是对导师原话的逐字记录。参考 <a href="https://plato.stanford.edu/entries/critical-thinking/">Stanford Encyclopedia of Philosophy, Critical Thinking</a>：其中将核心概念概括为面向目标的认真思考，并讨论了判断依据、确认偏误、领域知识与适用边界。文中的调度场景是用于说明论证边界的假设示例，不是某项实际实验结论。</p><a class="text-link" href="../first-principles/">继续读：别急着找答案，先检查问题凭什么成立 <span aria-hidden="true">→</span></a></aside>
+    </div>
+  </article></main>
+  <footer class="site-footer"><p><a href="../../">Jayce</a> <span aria-hidden="true">·</span> Build, learn, and feel.</p><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></footer>
+</div></body></html>
