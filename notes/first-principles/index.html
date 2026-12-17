@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jayce 对第一性原理的思考：区分事实、假设与取舍，用多 Agent 协作说明怎样检查前提，并通过最小实验重新设计方案。">
+  <meta name="theme-color" content="#f3f2ee"><meta property="og:type" content="article"><meta property="og:site_name" content="Jayce"><meta property="og:title" content="别急着找答案，先检查问题凭什么成立 — Jayce"><meta property="og:image" content="https://yixin0724.github.io/assets/images/avatar.png"><meta property="og:url" content="https://yixin0724.github.io/notes/first-principles/">
+  <link rel="canonical" href="https://yixin0724.github.io/notes/first-principles/"><link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg"><link rel="stylesheet" href="../../assets/css/styles.css"><title>别急着找答案，先检查问题凭什么成立 — Jayce</title>
+</head>
+<body id="top"><a class="skip-link" href="#main">跳至正文</a><div class="site-shell">
+  <header class="site-header"><a class="brand" href="../../" aria-label="Jayce 首页">Jayce<span class="brand-dot" aria-hidden="true">.</span></a><nav class="main-nav" aria-label="主导航"><a href="../../#work">构建</a><a href="../" aria-current="page">笔记</a><a href="../../collection/">游戏与音乐</a><a href="../../now/">此刻</a><a href="../../#about">关于</a></nav></header>
+  <main id="main"><article class="article"><header class="article-header"><a class="back-link" href="../"><span aria-hidden="true">←</span> 所有笔记</a><p class="eyebrow">Thinking notes · First principles</p><h1>别急着找答案，<br>先检查问题凭什么成立。</h1><p class="article-deck">从第一性原理到多 Agent 协作：区分事实、假设与取舍，再用一个足够小的实验检验自己的理解。</p><p class="article-meta">Jayce · 2026.12.17 · 约 8 分钟</p></header>
+    <div class="article-content">
+      <p class="article-lead">最近读到一篇关于第一性原理的文章。它提醒我：一个方案看起来理所当然，并不代表它的前提已经经过检验。但读完之后，我更想保留的不是一套“解决任何问题”的方法，而是一个更谨慎的习惯：<strong>在继续优化答案之前，先看看自己究竟接受了什么。</strong></p>
+      <p>我在学习 Agent、Harness 和 Benchmark 时，经常遇到看似先进、却很难解释收益的复杂设计。多 Agent 就是一个典型例子。它很适合用来练习这件事：我面对的不是“怎样把 Agent 拆得更多”，而是“怎样知道这种拆分值得”。</p>
+      <h2>01 · 先把结果和手段分开</h2>
+      <p>“我想用多 Agent”描述的是手段，不是结果。结果可能是让研究报告覆盖更多独立方向，也可能是提高任务成功率、缩短用户等待时间，或者让中间过程更容易检查。这些目标相关，却不等价。</p>
+      <p>如果没有先选定结果，“更强”很容易变成一个无法证伪的形容词。角色更多、流程更长、界面更热闹，都可能被误当作能力提升。写下目标时，我会尽量删掉具体方案：<strong>我希望系统在什么任务上，让什么结果发生什么变化？</strong></p>
+      <h2>02 · 事实、假设与取舍，不是同一层</h2>
+      <p>原文把“亲手核实过的才叫事实”说得太满了。一个人不可能重新验证所有知识；可靠的一手资料、可复现实验和不同来源的交叉证据，同样能支持判断。真正需要避免的是，把来源不明的印象直接写成事实。</p>
+      <p>我也不认为每个问题都能拆到几条绝对为真的“底牌”。数学和物理中有基本命题与规律，但工程问题往往同时包含观测、模型假设、环境约束和价值取舍。资源有限是约束，任务在现有接口下能否并行是待检验的问题，愿意为成功率多付多少成本则是取舍。把它们混称为“第一性原理”，反而会掩盖不确定性。</p>
+      <p>因此，比起寻找永远不可再拆的事实，我更愿意列出三栏：<strong>我有什么证据？我暂时假定了什么？什么结果会让我改主意？</strong>最后一栏决定这套思考能否走出自我确认。</p>
+      <h2>03 · 从前提重新设计，而不是为复杂度辩护</h2>
+      <p>检查前提，不等于否定惯例。成熟方案通常凝结了许多真实经验，先复用它是合理的。只有当它在自己的场景中失灵、代价过高，或关键理由不再成立时，从头拆解才更值得。</p>
+      <p>沿着多 Agent 继续追问，我会写下一个具体命题：“把研究任务拆给多个 Agent，能在相同模型、工具和总 Token 预算下，提高报告的有效覆盖率。”这里的覆盖率需要事先定义：先列出任务要求覆盖的方向，只有经来源核实且不重复的要点才计入。这个命题不包含“更多角色一定更好”，也留下可以比较的基线与失败条件。</p>
+      <p>Anthropic 的公开工程文章提供了一个有边界的参照：在其内部研究评测中，多 Agent 系统优于单 Agent，尤其适合同时探索多个独立方向的任务；同一篇文章也指出，Token 使用量解释了大部分性能差异，多 Agent 会显著增加成本，并带来协调与可靠性问题。<strong>这既支持并行分工的价值，也提醒我们：收益未必来自“协作”这个标签，还可能来自更多计算与独立上下文。</strong></p>
+      <h2>04 · 用最小实验检验最关键的假设</h2>
+      <p>我不想先设计一套通用多 Agent 架构，再寻找能证明它有效的任务。更小的起点，是选一类能够拆成独立检索方向的任务，保留相同模型、工具、题集、总 Token 预算和超时上限，对比单个 Agent 与一种分工方式；同时记录实际消耗和等待时间，而不是把并行带来的更短等待当作零成本。</p>
+      <ul><li><strong>结果：</strong>预先定义的有效覆盖率、关键错误率和最终成果是否真的可用。</li><li><strong>代价：</strong>时延、Token、调用次数与协调失败。</li><li><strong>判断：</strong>收益是否值得额外的资源与协调成本，又有哪些任务并不适合这样做？</li></ul>
+      <p>如果增加预算后的单 Agent 已经达到同样效果，多 Agent 就不再是必然答案；如果任务高度耦合、每一步都依赖上一步，强行并行也可能只会增加交接成本。一个最小实验不能给出“最佳范式”，却能帮助我们淘汰一个缺乏证据的选择。</p>
+      <h2>05 · 把它变成一次判断，而不是一套口号</h2>
+      <p>现在，我会把这套方法压缩成五步：<strong>明确结果 → 区分事实、假设与取舍 → 找出关键约束 → 保留或重构方案 → 用最小实验验证。</strong>其中任何一步发现证据不足，都可以停下来，而不是为了完成流程继续向前。</p>
+      <p>第一性原理对我最有价值的地方，不是让我显得比别人更彻底，而是让我更容易发现：自己正在为什么样的信念付出成本。它也不替代领域知识、经验和类比推理。很多时候，站在可靠经验之上，比假装从零开始更诚实。</p>
+      <p>所以，多 Agent 到底怎样协作才是最佳范式，我仍然没有通用答案。但我现在更愿意把问题改写成：<strong>在哪类任务、什么约束和哪条证据下，这种协作值得？</strong>答案不再是架构图上的一个形状，而是一组能够被检查的判断。</p>
+      <aside class="article-note"><p class="eyebrow">Notes &amp; references</p><p>本文由蛋黄堡的<a href="https://x.com/Hamburgerai/status/2133034986639143135">《如何用第一性原理解决任何问题：17 条实操法则【译】》</a>（实际为 16 节）引发思考，但框架、论证与多 Agent 分析均为重新整理；文中未采用其中未经核实的名人故事作为论据。进一步阅读：<a href="https://www.anthropic.com/research/building-effective-agents">Anthropic, Building effective agents</a>；<a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic, How we built our multi-agent research system</a>。后者报告的是其特定内部评测与系统经验，不是多 Agent 普遍有效的证明。本文的实验设想尚待实践验证。</p><a class="text-link" href="../benchmark-score/">继续读：一个 Benchmark 分数能说明什么 <span aria-hidden="true">→</span></a></aside>
+    </div>
+  </article></main>
+  <footer class="site-footer"><p><a href="../../">Jayce</a> <span aria-hidden="true">·</span> Build, learn, and feel.</p><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></footer>
+</div></body></html>
