@@ -48,4 +48,4 @@ Keep each article's URLs and asset references relative to its own directory. Art
 - Chinese is the primary language; retain English technical terms and quotations where appropriate.
 - Cite verifiable sources and preserve relevant context for quotations and project claims.
 - Keep the visual style minimal, quiet, and readable. Content takes priority over decoration.
-- Work locally and commit locally. Do not push to the remote repository.
+- Work locally, commit locally, and push changes to the remote repository.
